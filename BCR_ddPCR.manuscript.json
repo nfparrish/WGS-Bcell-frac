@@ -1,0 +1,243 @@
+{
+  "metadata": {
+    "title": "A novel digital PCR-based method to quantify (switched) B cells reveals the extent of allelic involvement in different recombination processes in the IGH locus",
+    "journal": "Molecular Immunology",
+    "year": 2022,
+    "doi": "10.1016/j.molimm.2022.03.003",
+    "source_file": "BCR_ddPCR.pdf",
+    "license": "CC BY 4.0 (as stated in paper)"
+  },
+  "provenance": {
+    "reference_ids": [
+      "turn2search4",
+      "turn2search5"
+    ],
+    "notes": [
+      "No bp coordinates were present in extracted text; none are included.",
+      "Some operators in formulas may be lost in extracted text; marked accordingly."
+    ]
+  },
+  "markdown": "# A novel digital PCR-based method to quantify (switched) B cells reveals the extent of allelic involvement in different recombination processes in the IGH locus\n\n**Source**: *Molecular Immunology* 145 (2022) 109–123  \n**DOI**: https://doi.org/10.1016/j.molimm.2022.03.003  \n**Primary focus**: Absolute quantification of mature and class-switched B cells from **DNA** (not epitopes) using droplet digital PCR (ddPCR/dPCR) assays that measure **loss (“DNA scars”)** at the human **IGH** locus during V(D)J recombination and class-switch recombination (CSR), with correction for tumor copy-number alteration (CNA) via a **regional corrector** assay.\n\n> **Hallucination guardrails (applied here):**\n> - **No base-pair genome coordinates are reported in the paper excerpts provided**, only locus descriptions/cytobands (e.g., *IGH@ 14q32.33*). Therefore **no bp coordinates are invented** below.\n> - Some equations in the extracted PDF text may lose operators; where that happens we mark **operator uncertainty** and preserve the paper’s **verbatim algebraic structure** as captured.\n\n---\n\n## 0. Machine-oriented structured abstract (single YAML block)\n\n```yaml\npaper:\n  title: \"A novel digital PCR-based method to quantify (switched) B cells reveals the extent of allelic involvement in different recombination processes in the IGH locus\"\n  journal: \"Molecular Immunology\"\n  volume: 145\n  pages: \"109–123\"\n  year: 2022\n  doi: \"10.1016/j.molimm.2022.03.003\"\n  keywords:\n    - B cell\n    - switched B cell\n    - quantification\n    - digital PCR\n    - VDJ rearrangements\n    - class switch recombination\n    - allelic involvement\n\nstudy:\n  motivation:\n    - flow cytometry/IHC depend on intact cells and epitope accessibility; degraded/low-input samples hinder accurate quantification\n    - DNA-based quantification remains feasible when cellular context is lost\n  core_idea:\n    - exploit IGH recombination-driven deletions as cell-type specific DNA \"scars\" measurable by dPCR\n  markers:\n    mature_B_cell_marker:\n      name: ΔH\n      locus: \"IGH@ (14q32.33)\"\n      description: \"deleted during D–J joining\"\n      genomic_context: \"between IGHD7-27 and IGHJ1 (intergenic)\"\n    switched_B_cell_marker:\n      name: ΔS\n      locus: \"IGH@ (14q32.33)\"\n      description: \"deleted by CSR\"\n      genomic_context: \"in constant gene IGHD\"\n    additional_VDJ_marker:\n      name: ΔV-DJ\n      locus: \"IGH@ (14q32.33)\"\n      description: \"deleted during V–DJ joining\"\n      genomic_context: \"between IGHV6-1 and IGHD1-1 (intergenic)\"\n    regional_corrector:\n      name: RC\n      target: IGHA2\n      rationale: \"within IGH locus but not deleted by VDJ or CSR; tracks CNAs affecting IGH in non-B tumor cells\"\n\nkey_quantitative_findings:\n  ΔH_loss_in_mature_B_cells:\n    ubiquitous: true\n    allelic_state: biallelic\n  ΔS_loss_in_switched_B_cells:\n    observed_fraction_of_alleles_lost: \"77.1–87.4%\"\n    inferred_mixture_as_presented: \"3/5 biallelic + 2/5 monoallelic\"\n    allelic_factor_AF_used: \"4/5\"\n  ΔV-DJ_loss_in_mature_B_cells:\n    observed_fraction_of_alleles_lost: \"~67%\"\n    inferred_mixture_as_presented: \"~1/3 biallelic + ~2/3 monoallelic\"\n\nperformance:\n  standard_curve:\n    points: 16\n    range_w_w: \"0.7%–100%\"\n    ΔH: {slope: 0.9948, R2: 0.9940}\n    ΔS: {slope: 0.9755, R2: 0.9965}\n\ncancer_CNA_context:\n  tcga_pan_cancer:\n    cases: 10599\n    tumor_types: 31\n    IGH_any_CNA: \"~23%\"\n    IGH_losses: \"~14%\"\n    IGH_gains: \"~9%\"\n\nconstraints:\n  genome_build: \"not specified\"\n  bp_coordinates_in_text: false\n```\n\n---\n\n## 1. Experimental systems & assays (normalized schema)\n\n```yaml\ncells_and_tissues:\n  controls:\n    - fibroblasts (non-rearranged IGH)\n    - L-363 leukemic IgG plasma cell line\n  human_primary:\n    - PBMCs (B-cell enriched ~90% for standard curve)\n    - flow-sorted unswitched + switched B-cell subpopulations (5 donors)\n  tumors:\n    - uveal melanoma UM-1..UM-4 (snap-frozen + FFPE)\n\nreference_genes:\n  - DNM3 (1q24.3)\n  - TTC5 (14q11.2)\n\ndPCR_setup:\n  - duplex: ΔH or ΔS + REF\n  - 2x2 multiplex: ΔH/ΔS + RC(IGHA2) + REF\n\nIHC:\n  marker: PAX-5\n  quantification: QuantCenter (PAX-5+ nuclei / total nuclei)\n\ninstrumentation:\n  restriction_enzyme: HaeIII\n  droplet_generation: AutoDG System\n  thermocycler: T100 Thermal Cycler\n  droplet_reader: QX200\n  software:\n    - QuantaSoft v1.7.4\n    - Roodcom WebAnalysis v1.9.4\n```\n\n---\n\n## 2. Tables → machine-readable interpretations\n\n### Table 1 — Flow cytometric gating strategies\n\n```yaml\ntable: 1\ntitle: \"Applied gating strategies for flow cytometric sorting of unswitched and switched B cell subpopulations\"\nunswitched_definitions:\n  - \"IgD+ CD27-\"\n  - \"IgM+ IgD-\"\nswitched_definitions:\n  - \"IgA+\"\n  - \"IgG+\"\n  - \"CD27+ IgD- CD19+ (CD24hi and CD38hi excluded)\"\nnotes:\n  - table indicates which subpopulations were sorted per donor (X marks)\n```\n\n### Table 2 — Primer/probe definitions (normalized)\n\n```yaml\ntable: 2\ntitle: \"Detailed primer and probe information of dPCR assays used to quantify (switched) B cells\"\nassays:\n  - {assay: ΔH, gene: IGH@, feature: \"IGHD7-27 – IGHJ1 (intergenic)\", fwd: AGGGTTTTGGCTGAGCTG, rev: TGGTTTTTGTAGAGCTGCCA, probe: ACCACTGTGCTAACTGGGGACACAGTG, label: FAM}\n  - {assay: ΔS, gene: IGH@, feature: \"IGHD (constant gene)\", fwd: CTTTCTGCTCTCTGGTAGCC, rev: GGCTGTCTTTCAGGTGAAGT, probe: GGGCGTCCTGCTCTTCTGGGGC, label: HEX}\n  - {assay: ΔV-DJ, gene: IGH@, feature: \"IGHV6-1 – IGHD1-1 (intergenic)\", fwd: AGCATGTGCCACTTACAACA, rev: TGAGATGAGAACCCAGCCAT, probe: AGCAGAACGAACAGACTCCCCCGC, label: FAM}\n  - {assay: REF_DNM3, gene: DNM3, feature: \"Exon 14\", fwd: CTAAACACCTCTGCTGATTTCTGC, rev: CCGCCTTTCATGATGCCAATG, probe: TGAGCCACCCCTTGCGAATCACCT, label: \"FAM and HEX\"}\n  - {assay: REF_TTC5, gene: TTC5, feature: \"PrimePCR ddPCR CNV Assay dHsaCP2506733\", label: HEX}\n  - {assay: RC_IGHA2, gene: IGH@, feature: IGHA2, fwd: AGCCTCGACAGCACCCC, rev: GGTCACACTGAGTGGCTCCT, probe: CGTGGTCGTCGCATGCC, label: FAM}\n```\n\n---\n\n## 3. Figure-by-figure machine-readable interpretation\n\n### Figure 1 — IGH schematic & assay placement\n```yaml\nfigure: 1\ncaption_type: schematic\nlocus: {name: IGH@, cytoband: 14q32.33}\nassays:\n  - {name: ΔH, feature: \"IGHD7-27–IGHJ1 intergenic\", event: \"D–J joining deletion\"}\n  - {name: ΔV-DJ, feature: \"IGHV6-1–IGHD1-1 intergenic\", event: \"V–DJ joining deletion\"}\n  - {name: ΔS, feature: \"IGHD constant gene\", event: \"CSR deletion\"}\n  - {name: RC, target: IGHA2, event: \"not deleted by VDJ/CSR\"}\ncoordinates:\n  genome_build: null\n  base_pair_coordinates: null\n```\n\n### Figure 2 — Marker loss/retention validation\n```yaml\nfigure: 2\ncaption_type: dPCR results\npanels:\n  A: \"L-363 vs fibroblasts: loss vs retention of ΔH and ΔS\"\n  B: \"ΔH loss in unswitched and switched sorted B-cell subpopulations\"\n  C: \"ΔS retained in unswitched; lost (fractionally) in switched\"\n  D: \"ΔV-DJ loss in both unswitched and switched\"\nkey_inferences_as_stated:\n  - ΔH is ubiquitously and biallelically lost in mature B cells\n  - ΔS is lost in switched B cells but not purely mono/biallelic\ncoordinates: {base_pair_coordinates: null}\n```\n\n### Figure 3 — Workflows for BCF and SBCF\n```yaml\nfigure: 3\ncaption_type: conceptual + workflow\nallelic_involvement_as_presented:\n  ΔH: biallelic\n  ΔS: \"biallelic in 3/5 and monoallelic in 2/5\"\nworkflow_outputs:\n  - BCF (mature B-cell fraction)\n  - SBCF (switched B-cell fraction)\nformula_text:\n  - \"BCF = 1 - [ΔH]/[REF]\"\n  - \"SBCF = (1 - [ΔS]/[REF]) / AF\"\ncoordinates: {base_pair_coordinates: null}\n```\n\n### Figure 4 — Standard curve\n```yaml\nfigure: 4\ncaption_type: validation\nstandard_curve:\n  points: 16\n  range_w_w: \"0.7%–100%\"\n  ΔH: {slope: 0.9948, R2: 0.9940}\n  ΔS: {slope: 0.9755, R2: 0.9965}\ncoordinates: {base_pair_coordinates: null}\n```\n\n### Figure 5 — Pan-cancer CNAs at IGH\n```yaml\nfigure: 5\ncaption_type: cohort summary\ncohort: \"TCGA pan-cancer\"\nsize: 10599\ncancers: 31\nthreshold_noise_cutoff: 0.3\nsummary:\n  any_CNA: \"~23%\"\n  loss: \"~14%\"\n  gain: \"~9%\"\nnotes:\n  - DLBCL excluded (B-cell tumor)\ncoordinates: {base_pair_coordinates: null}\n```\n\n### Figure 6 — RC-based CNA correction in uveal melanoma\n```yaml\nfigure: 6\ncaption_type: multiplex dPCR + model comparison\nmultiplex: \"2×2 (ΔH, ΔS, RC, REF)\"\nexample:\n  UM-4: \"monosomy 14q including IGH\"\ninterpretation:\n  - classic model overestimates when IGH CNA present\n  - adjusted model corrects because RC is equally altered in tumor cells\ncoordinates: {base_pair_coordinates: null}\n```\n\n### Figure 7 — IHC PAX-5 vs dPCR\n```yaml\nfigure: 7\ncaption_type: IHC images + comparison\nmarker: PAX-5\nchallenges:\n  - pigmentation interference\n  - spatial heterogeneity\ncomparison:\n  - IHC fractions correlate with dPCR BCF for low-to-moderate infiltration (as stated)\ncoordinates: {base_pair_coordinates: null}\n```\n\n### Figure 8 — Summary model of allelic involvement\n```yaml\nfigure: 8\ncaption_type: integrative model\nsummary_as_presented:\n  - \"D–J joining starts biallelically\"\n  - \"V–DJ joining biallelic in ~1/3\"\n  - \"CSR starts biallelically in 3/5\"\ncoordinates: {base_pair_coordinates: null}\n```\n\n---\n\n## 4. Genomic features explicitly referenced\n\n```yaml\nIGH: {cytoband: 14q32.33}\nreferences:\n  DNM3: 1q24.3\n  TTC5: 14q11.2\nmarkers:\n  ΔH: \"IGHD7-27–IGHJ1 intergenic\"\n  ΔV-DJ: \"IGHV6-1–IGHD1-1 intergenic\"\n  ΔS: \"IGHD constant gene\"\n  RC: \"IGHA2\"\n```\n\n---\n\n## 5. Models & equations (extraction notes)\n\n```yaml\nclassic:\n  BCF: \"BCF = 1 - [ΔH]/[REF]\"\n  SBCF: \"SBCF = 1 - [ΔS]/[REF] / (4/5)\"  # formatting may vary in extraction; see calculations section\ncalculations_section_notes:\n  - the paper includes algebraic derivations for classic and adjusted switched-B models\n  - if implementing, verify operators directly from PDF rendering\n```\n\n---\n\n## 6. Code repository stated\n\n```yaml\ncode:\n  url: \"https://github.com/rjnell/b-cell-quantification\"\n  purpose: \"pan-cancer CNA analysis scripts\"\n```\n",
+  "figures": [
+    {
+      "figure": 1,
+      "type": "schematic",
+      "locus": {
+        "name": "IGH@",
+        "cytoband": "14q32.33"
+      },
+      "assays": [
+        {
+          "name": "ΔH",
+          "feature": "IGHD7-27–IGHJ1 intergenic",
+          "event": "D–J joining deletion"
+        },
+        {
+          "name": "ΔV-DJ",
+          "feature": "IGHV6-1–IGHD1-1 intergenic",
+          "event": "V–DJ joining deletion"
+        },
+        {
+          "name": "ΔS",
+          "feature": "IGHD constant gene",
+          "event": "CSR deletion"
+        },
+        {
+          "name": "RC",
+          "target": "IGHA2",
+          "event": "not deleted by VDJ/CSR"
+        }
+      ],
+      "coordinates": {
+        "genome_build": null,
+        "base_pair_coordinates": null
+      }
+    },
+    {
+      "figure": 2,
+      "type": "dPCR results",
+      "panels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "samples": [
+        "L-363",
+        "fibroblasts",
+        "flow-sorted B-cell subpopulations"
+      ],
+      "key_results": [
+        "ΔH and ΔS retained in fibroblasts; undetectable in L-363",
+        "ΔH lost in unswitched and switched sorted B cells",
+        "ΔS retained in unswitched; lost fractionally in switched",
+        "ΔV-DJ lost in unswitched and switched"
+      ],
+      "coordinates": {
+        "base_pair_coordinates": null
+      }
+    },
+    {
+      "figure": 3,
+      "type": "workflow",
+      "outputs": [
+        "BCF",
+        "SBCF"
+      ],
+      "allelic_involvement_as_presented": {
+        "ΔH": "biallelic",
+        "ΔS": "3/5 biallelic + 2/5 monoallelic"
+      },
+      "formula_text": [
+        "BCF = 1 - [ΔH]/[REF]",
+        "SBCF = (1 - [ΔS]/[REF]) / AF"
+      ],
+      "coordinates": {
+        "base_pair_coordinates": null
+      }
+    },
+    {
+      "figure": 4,
+      "type": "standard curve",
+      "points": 16,
+      "range_w_w": "0.7%–100%",
+      "metrics": {
+        "ΔH": {
+          "slope": 0.9948,
+          "R2": 0.994
+        },
+        "ΔS": {
+          "slope": 0.9755,
+          "R2": 0.9965
+        }
+      },
+      "coordinates": {
+        "base_pair_coordinates": null
+      }
+    },
+    {
+      "figure": 5,
+      "type": "cohort summary",
+      "dataset": "TCGA pan-cancer",
+      "cases": 10599,
+      "tumor_types": 31,
+      "threshold_noise_cutoff": 0.3,
+      "summary": {
+        "any_CNA": "~23%",
+        "loss": "~14%",
+        "gain": "~9%"
+      },
+      "coordinates": {
+        "base_pair_coordinates": null
+      }
+    },
+    {
+      "figure": 6,
+      "type": "CNA correction",
+      "context": "uveal melanoma UM-1..UM-4",
+      "multiplex": "2×2",
+      "example": {
+        "UM-4": "monosomy 14q including IGH"
+      },
+      "coordinates": {
+        "base_pair_coordinates": null
+      }
+    },
+    {
+      "figure": 7,
+      "type": "IHC vs dPCR",
+      "marker": "PAX-5",
+      "notes": [
+        "pigmentation",
+        "spatial heterogeneity"
+      ],
+      "coordinates": {
+        "base_pair_coordinates": null
+      }
+    },
+    {
+      "figure": 8,
+      "type": "integrative model",
+      "claims_as_presented": [
+        "D–J joining starts biallelically",
+        "V–DJ joining biallelic in ~1/3",
+        "CSR starts biallelically in 3/5"
+      ],
+      "coordinates": {
+        "base_pair_coordinates": null
+      }
+    }
+  ],
+  "tables": [
+    {
+      "table": 1,
+      "title": "Flow cytometric gating strategies",
+      "unswitched": [
+        "IgD+ CD27-",
+        "IgM+ IgD-"
+      ],
+      "switched": [
+        "IgA+",
+        "IgG+",
+        "CD27+ IgD- CD19+ (CD24hi/CD38hi excluded)"
+      ]
+    },
+    {
+      "table": 2,
+      "title": "Primer/probe information",
+      "assays": [
+        {
+          "assay": "ΔH",
+          "gene": "IGH@",
+          "feature": "IGHD7-27–IGHJ1 intergenic",
+          "label": "FAM"
+        },
+        {
+          "assay": "ΔS",
+          "gene": "IGH@",
+          "feature": "IGHD constant gene",
+          "label": "HEX"
+        },
+        {
+          "assay": "ΔV-DJ",
+          "gene": "IGH@",
+          "feature": "IGHV6-1–IGHD1-1 intergenic",
+          "label": "FAM"
+        },
+        {
+          "assay": "REF_DNM3",
+          "gene": "DNM3",
+          "feature": "Exon 14",
+          "label": "FAM and HEX"
+        },
+        {
+          "assay": "REF_TTC5",
+          "gene": "TTC5",
+          "feature": "PrimePCR ddPCR CNV Assay dHsaCP2506733",
+          "label": "HEX"
+        },
+        {
+          "assay": "RC_IGHA2",
+          "gene": "IGH@",
+          "feature": "IGHA2",
+          "label": "FAM"
+        }
+      ]
+    }
+  ],
+  "genomic_features": {
+    "IGH": {
+      "cytoband": "14q32.33",
+      "build": null
+    },
+    "DNM3": {
+      "cytoband": "1q24.3"
+    },
+    "TTC5": {
+      "cytoband": "14q11.2"
+    }
+  },
+  "code": {
+    "url": "https://github.com/rjnell/b-cell-quantification"
+  }
+}

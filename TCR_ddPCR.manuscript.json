@@ -1,0 +1,149 @@
+{
+  "metadata": {
+    "title": "Accurate Quantification of T Cells by Measuring Loss of Germline T-Cell Receptor Loci with Generic Single Duplex Droplet Digital PCR Assays",
+    "journal": "The Journal of Molecular Diagnostics",
+    "year": 2017,
+    "doi": "10.1016/j.jmoldx.2016.10.006",
+    "source_file": "TCR_ddPCR.pdf"
+  },
+  "provenance": {
+    "reference_ids": [
+      "turn3search9",
+      "turn3search10"
+    ],
+    "notes": [
+      "Cytobands (TRD 14q11.2; TRB 7q34) are present; bp coordinates and genome build are not in extracted text.",
+      "All numeric values included are explicitly stated in paper text excerpts."
+    ]
+  },
+  "markdown": "# Accurate Quantification of T Cells by Measuring Loss of Germline T-Cell Receptor Loci with Generic Single Duplex Droplet Digital PCR Assays\n\n**Type**: Technical advance (The Journal of Molecular Diagnostics, Vol. 19, No. 2, March 2017)  \n**DOI**: http://dx.doi.org/10.1016/j.jmoldx.2016.10.006\n\n**Primary focus**: Quantify T cells from **DNA** using two **single-duplex ddPCR assays** that measure **loss of specific germline TCR loci**—DD (TRD; Dδ2–Dδ3 intergenic) and DB (TRB; Dβ1–Jβ1.1 intergenic)—normalized to **DNM3 (Exon 14)** and benchmarked against flow cytometry.\n\n> **Hallucination guardrails:** cytobands and gene-feature descriptions are used (TRD **14q11.2**, TRB **7q34**); **no base-pair coordinates** are introduced because they are not provided in the extracted text.\n\n---\n\n## 0. Machine-oriented structured abstract (single YAML block)\n\n```yaml\npaper:\n  title: \"Accurate Quantification of T Cells by Measuring Loss of Germline T-Cell Receptor Loci with Generic Single Duplex Droplet Digital PCR Assays\"\n  journal: \"The Journal of Molecular Diagnostics\"\n  year: 2017\n  volume: 19\n  issue: 2\n  pages: \"236–243\"\n  doi: \"10.1016/j.jmoldx.2016.10.006\"\n  article_type: \"Technical advance\"\n\napproach:\n  assays:\n    - DD: {locus: TRD, feature: \"Dδ2–Dδ3 intergenic\", cytoband: 14q11.2}\n    - DB: {locus: TRB, feature: \"Dβ1–Jβ1.1 intergenic\", cytoband: 7q34}\n  reference:\n    - DNM3: {feature: \"Exon 14\"}\n  formulas:\n    - \"T-cell fraction = 1 - (DD/REF)\"\n    - \"T-cell fraction = 1 - (DB/REF)\"\n\nvalidation:\n  standard_curve:\n    dilution_points: 15\n    fractions_w_w: [0, 0.5, 1, 2, 5, 10, 25, 50, 75, 90, 95, 98, 99, 99.5, 100]\n    replicate_design: \"duplicate experiments (~40,000 droplets cumulative)\"\n  benchmark:\n    comparator: \"Flow cytometry (CD3+)\"\n    cohorts: {healthy_donors_n: 20, sezary_syndrome_patients_n: 10, total_pbmc_samples_n: 30}\n\nkey_results:\n  standard_curve_slopes: {DD: 0.9958, DB: 0.9417}\n  correlation_with_flow:\n    DD: {R2: 0.9440, regression_slope: 1.0140}\n    DB: {R2: 0.9229, regression_slope: 0.9718}\n  bland_altman_bias_vs_flow: {DD: 0.45, DB: 1.99}\n\nconstraints:\n  base_pair_coordinates_present_in_text: false\n```\n\n---\n\n## 1. Experimental systems & assays (normalized schema)\n\n```yaml\nspecimens:\n  - PBMCs: healthy donors\n  - PBMCs: Sézary syndrome patients\n  - CD4+ T-cell enriched PBMC DNA (standard curve)\n  - fibroblast DNA (germline background)\n\nddPCR:\n  format: single duplex\n  targets:\n    - DD (FAM) + DNM3 (HEX)\n    - DB (FAM) + DNM3 (HEX)\n  dna_input_ng: 50\n  droplets_per_rxn: \"~20,000\"\n  enzyme_digest: HaeIII (in reaction)\n\nflow_cytometry:\n  marker: CD3 (APC)\n  events: 20000\n  gating: \"lymphocytes by FSC/SSC; CD3+ among gated\"\n```\n\n---\n\n## 2. Table 1 (primers/probes) → formal YAML\n\n```yaml\ntable: 1\nassays:\n  - {assay: DD, locus: TRD, feature: \"Dδ2–Dδ3 intergenic\", fwd: GCTGGCTGTAATGGGAATGT, rev: TAATGGCTTGATAAAGATAAGTGATCAT, probe: TGTGAAGATGTCTGTAGCCATCTTAT, label: FAM}\n  - {assay: DB, locus: TRB, feature: \"Dβ1–Jβ1.1 intergenic\", fwd: GCCATGCACTTTCCCTTTCG, rev: ACAGAGTCCATCCACAGGG, probe: TGGACCCTCACAGAGGGAGCA, label: FAM}\n  - {assay: REF, gene: DNM3, feature: \"Exon 14\", fwd: CTAAACACCTCTGCTGATTTCTGC, rev: CCGCCTTTCATGATGCCAATG, probe: TGAGCCACCCCTTGCGAATCACCT, label: HEX}\n```\n\n---\n\n## 3. Figures → machine-readable interpretations\n\n```yaml\nfigures:\n  - figure: 1\n    type: schematic+workflow\n    loci: [{TRD: 14q11.2}, {TRB: 7q34}]\n    interpretation: \"DD/DB germline loci are absent in T cells; ddPCR workflow computes 1 - (target/ref).\"\n    coordinates: {base_pair_coordinates: null}\n  - figure: 2\n    type: standard_curve\n    dilution_points: 15\n    slopes: {DD: 0.9958, DB: 0.9417}\n    coordinates: {base_pair_coordinates: null}\n  - figure: 3\n    type: benchmarking\n    cohorts: {healthy: 20, sezary: 10, total: 30}\n    R2_vs_flow: {DD: 0.9440, DB: 0.9229}\n    bias_vs_flow: {DD: 0.45, DB: 1.99}\n    coordinates: {base_pair_coordinates: null}\n  - figure: 4\n    type: assay_vs_assay\n    R2_DB_vs_DD: 0.9906\n    bias_DB_vs_DD: 2.43\n    regression_slope: 0.9597\n    coordinates: {base_pair_coordinates: null}\n```\n",
+  "figures": [
+    {
+      "figure": 1,
+      "type": "schematic+workflow",
+      "panels": {
+        "A": "T cells vs non-T cells",
+        "B": "TRD DD",
+        "C": "TRB DB",
+        "D": "workflow"
+      },
+      "loci": [
+        {
+          "TRD": "14q11.2"
+        },
+        {
+          "TRB": "7q34"
+        }
+      ],
+      "coordinates": {
+        "genome_build": null,
+        "base_pair_coordinates": null
+      }
+    },
+    {
+      "figure": 2,
+      "type": "standard_curve",
+      "dilution_points": 15,
+      "fractions_w_w": [
+        0,
+        0.5,
+        1,
+        2,
+        5,
+        10,
+        25,
+        50,
+        75,
+        90,
+        95,
+        98,
+        99,
+        99.5,
+        100
+      ],
+      "reported_slopes": {
+        "DD": 0.9958,
+        "DB": 0.9417
+      },
+      "coordinates": {
+        "base_pair_coordinates": null
+      }
+    },
+    {
+      "figure": 3,
+      "type": "benchmarking_vs_flow",
+      "cohorts": {
+        "healthy_donors_n": 20,
+        "sezary_syndrome_patients_n": 10,
+        "total_pbmc_samples_n": 30
+      },
+      "reported": {
+        "R2_vs_flow": {
+          "DD": 0.944,
+          "DB": 0.9229
+        },
+        "regression_slopes": {
+          "DD": 1.014,
+          "DB": 0.9718
+        },
+        "bias_vs_flow": {
+          "DD": 0.45,
+          "DB": 1.99
+        }
+      },
+      "coordinates": {
+        "base_pair_coordinates": null
+      }
+    },
+    {
+      "figure": 4,
+      "type": "assay_vs_assay",
+      "reported": {
+        "bias_DB_vs_DD": 2.43,
+        "limits_of_agreement": "6.0 to 1.1",
+        "R2": 0.9906,
+        "regression_slope": 0.9597
+      },
+      "coordinates": {
+        "base_pair_coordinates": null
+      }
+    }
+  ],
+  "tables": [
+    {
+      "table": 1,
+      "title": "Primers and probes used for quantification of T cells by ddPCR",
+      "assays": [
+        {
+          "assay": "DD",
+          "gene_complex": "TRD",
+          "feature": "Dδ2–Dδ3 intergenic",
+          "label": "FAM"
+        },
+        {
+          "assay": "DB",
+          "gene_complex": "TRB",
+          "feature": "Dβ1–Jβ1.1 intergenic",
+          "label": "FAM"
+        },
+        {
+          "assay": "REF",
+          "gene": "DNM3",
+          "feature": "Exon 14",
+          "label": "HEX"
+        }
+      ]
+    }
+  ],
+  "genomic_features": {
+    "TRD": {
+      "cytoband": "14q11.2"
+    },
+    "TRB": {
+      "cytoband": "7q34"
+    },
+    "DNM3": {
+      "feature": "Exon 14"
+    }
+  }
+}

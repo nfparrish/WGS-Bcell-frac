@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "manuscript.schema.json",
+  "title": "MachineReadableManuscriptExport",
+  "type": "object",
+  "required": [
+    "metadata",
+    "provenance",
+    "markdown",
+    "figures",
+    "tables",
+    "genomic_features"
+  ],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": [
+        "title",
+        "source_file"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "journal": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "book": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "year": {
+          "type": [
+            "integer",
+            "string",
+            "null"
+          ]
+        },
+        "doi": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_file": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "reference_ids"
+      ],
+      "properties": {
+        "reference_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "markdown": {
+      "type": "string"
+    },
+    "figures": {
+      "type": "array",
+      "items": {
+        "$ref": "figure.schema.json"
+      }
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "$ref": "table.schema.json"
+      }
+    },
+    "genomic_features": {
+      "type": "object"
+    },
+    "code": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

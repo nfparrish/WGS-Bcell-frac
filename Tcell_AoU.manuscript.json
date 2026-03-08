@@ -1,0 +1,398 @@
+{
+  "metadata": {
+    "title": "Genetic determinants and phenotypic consequences of blood T-cell proportions in 207,000 diverse individuals",
+    "journal": "Nature Communications",
+    "year": 2024,
+    "doi": "10.1038/s41467-024-51095-1",
+    "license": "CC BY 4.0",
+    "source_file": "Tcell_AoU.pdf"
+  },
+  "provenance": {
+    "reference_ids": [
+      "turn6search19"
+    ],
+    "notes": [
+      "WGS alignment build GRCh38 is explicitly stated; bp coordinates for the focal TRA region are not provided in extracted text.",
+      "Table 1 rows included exactly as shown in the extracted page."
+    ]
+  },
+  "markdown": "# Genetic determinants and phenotypic consequences of blood T-cell proportions in 207,000 diverse individuals\n\n**Source**: *Nature Communications* 15:6732 (2024)  \n**DOI**: https://doi.org/10.1038/s41467-024-51095-1  \n**License**: CC BY 4.0\n\n## 1) High-level structured abstract (machine-oriented)\n```yaml\nphenotype: WGS-derived T-cell fraction (TRA locus read-depth signal; T-cell ExTRECT adapted to WGS)\ncohorts:\n  - TOPMed WGS (Freeze 9; aligned to GRCh38)\n  - All of Us WGS (aligned to GRCh38)\nsample_size: >200,000 combined; meta-analysis N reported as 181,568 for Manhattan plot\nmain_results:\n  - 27 loci associated with T-cell fraction (meta-analysis)\n  - sex and age strongly associated (females higher; depletion with age; female 40–70 increase noted)\n  - EHR/PheWAS identifies >100 phecodes; pregnancy strongly associated\n  - pregnancy: ~30% lower overall; nadir ~43% lower at end of 2nd trimester; partial recovery in 3rd trimester\nvalidation:\n  - correlations with blood traits (lymphocyte/neutrophil ratio; neutrophil count negative)\n  - exome capture kit concordance (Agilent vs Nimblegen r=0.84; vs Twist Clinical r=0.87)\n```\n\n## 2) Tables (machine-readable)\n- Table 1: GWAS significant loci (lead variant RSID, gene, signals, -log10(p), beta, allele frequencies).\n\n## 3) Figures (machine-readable)\n- Fig. 1: Study design + TRA read-depth focal dip; demographic distributions.\n- Fig. 2: GWAS meta-analysis identifies 27 loci.\n- Fig. 3: SNP heritability by ancestry; variant classification vs blood traits.\n- Fig. 4: LabWAS of PGS and pregnancy dynamics.\n\n## 4) Genomic features explicitly referenced\n- TRA locus used for depth signal (build GRCh38 stated; bp coords not provided in extracted text).\n- Table 1 lists a lead variant near TRA (rs3811246) but no TRA bp coordinates for focal region.\n```\n",
+  "figures": [
+    {
+      "figure": 1,
+      "type": "study_design_and_validation",
+      "caption_type": "multi-panel",
+      "reported": {
+        "TOPMed_trait_correlations": {
+          "lymphocyte_neutrophil_ratio_r": 0.15,
+          "neutrophil_r": -0.25
+        },
+        "AllOfUs_trait_correlations": {
+          "lymphocyte_neutrophil_ratio_r": 0.58,
+          "lymphocyte_r": 0.4,
+          "neutrophil_r": -0.31
+        },
+        "capture_kit_correlations": {
+          "Agilent_vs_Nimblegen_r": 0.84,
+          "Agilent_vs_TwistClinical_r": 0.87
+        }
+      },
+      "coordinates": {
+        "genome_build": "GRCh38",
+        "cytoband": null,
+        "base_pair_coordinates": null
+      }
+    },
+    {
+      "figure": 2,
+      "type": "gwas_meta_analysis",
+      "caption_type": "Manhattan",
+      "reported": {
+        "significant_loci": 27,
+        "meta_analysis_N": 181568
+      },
+      "coordinates": {
+        "genome_build": "GRCh38",
+        "cytoband": null,
+        "base_pair_coordinates": null
+      }
+    },
+    {
+      "figure": 3,
+      "type": "post_gwas",
+      "caption_type": "heritability_and_trait_overlap",
+      "reported": {
+        "h2_EUR": 0.1,
+        "h2_AFR": 0.42
+      },
+      "coordinates": {
+        "genome_build": "GRCh38",
+        "cytoband": null,
+        "base_pair_coordinates": null
+      }
+    },
+    {
+      "figure": 4,
+      "type": "phenotype_consequences",
+      "caption_type": "LabWAS_and_pregnancy",
+      "reported": {
+        "pregnancy_N": 659,
+        "nonpregnant_controls_N": 659,
+        "pregnancy_overall_lower": "30%",
+        "first_trimester_lower": "~33%",
+        "second_trimester_nadir_lower": "43%",
+        "third_trimester_mid_lower": "~27%"
+      },
+      "coordinates": {
+        "genome_build": "GRCh38",
+        "cytoband": null,
+        "base_pair_coordinates": null
+      }
+    }
+  ],
+  "tables": [
+    {
+      "table": 1,
+      "title": "T-cell Fraction GWAS Significant Loci",
+      "columns": [
+        "Lead Variant",
+        "RSID",
+        "Gene",
+        "Genome-wide significant variants (independent signals)",
+        "-log10(p)",
+        "β",
+        "TOPMed AF (EUR)",
+        "TOPMed AF (AFR)"
+      ],
+      "rows": [
+        {
+          "Lead Variant": "chr1:36478315_C/G",
+          "RSID": "rs3917932",
+          "Gene": "CSF3R",
+          "Genome-wide significant variants (independent signals)": "1 (1)",
+          "-log10(p)": "10.47",
+          "β": "0.022",
+          "TOPMed AF (EUR)": "0.585",
+          "TOPMed AF (AFR)": "0.581"
+        },
+        {
+          "Lead Variant": "chr1:101279090_C/G",
+          "RSID": "rs77046277",
+          "Gene": "S1PR1",
+          "Genome-wide significant variants (independent signals)": "1 (1)",
+          "-log10(p)": "9.575",
+          "β": "-0.309",
+          "TOPMed AF (EUR)": "0.001",
+          "TOPMed AF (AFR)": "NT"
+        },
+        {
+          "Lead Variant": "chr1:159204893_T/C",
+          "RSID": "rs2814778",
+          "Gene": "ACKR1",
+          "Genome-wide significant variants (independent signals)": "8435 (1)",
+          "-log10(p)": "300",
+          "β": "0.278",
+          "TOPMed AF (EUR)": "0.029",
+          "TOPMed AF (AFR)": "0.815"
+        },
+        {
+          "Lead Variant": "chr2:43224818_G/A",
+          "RSID": "rs149290349",
+          "Gene": "ZFP36L2",
+          "Genome-wide significant variants (independent signals)": "66 (1)",
+          "-log10(p)": "12.001",
+          "β": "-0.054",
+          "TOPMed AF (EUR)": "0.0686",
+          "TOPMed AF (AFR)": "0.012"
+        },
+        {
+          "Lead Variant": "chr2:90347345_T/C",
+          "RSID": "rs1216688834",
+          "Gene": "IGK",
+          "Genome-wide significant variants (independent signals)": "3 (1?)",
+          "-log10(p)": "10.864",
+          "β": "0.104",
+          "TOPMed AF (EUR)": "NT",
+          "TOPMed AF (AFR)": "NT"
+        },
+        {
+          "Lead Variant": "chr2:111479059_C/T",
+          "RSID": "rs58270357",
+          "Gene": "BCL2L11",
+          "Genome-wide significant variants (independent signals)": "3 (1)",
+          "-log10(p)": "15.447",
+          "β": "-0.043",
+          "TOPMed AF (EUR)": "0.0766",
+          "TOPMed AF (AFR)": "0.278"
+        },
+        {
+          "Lead Variant": "chr2:135954306_A/G",
+          "RSID": "rs79238496",
+          "Gene": "DARS1",
+          "Genome-wide significant variants (independent signals)": "1(1)",
+          "-log10(p)": "7.433",
+          "β": "-0.150",
+          "TOPMed AF (EUR)": "NT",
+          "TOPMed AF (AFR)": "NT"
+        },
+        {
+          "Lead Variant": "chr2:181293112_A/G",
+          "RSID": "rs6760805",
+          "Gene": "UBE2E3",
+          "Genome-wide significant variants (independent signals)": "19 (2)",
+          "-log10(p)": "8.183",
+          "β": "0.021",
+          "TOPMed AF (EUR)": "0.364",
+          "TOPMed AF (AFR)": "0.328"
+        },
+        {
+          "Lead Variant": "chr4:38319573_C/G",
+          "RSID": "rs4832763",
+          "Gene": "KLF3",
+          "Genome-wide significant variants (independent signals)": "119 (2)",
+          "-log10(p)": "11.556",
+          "β": "0.029",
+          "TOPMed AF (EUR)": "0.816",
+          "TOPMed AF (AFR)": "0.739"
+        },
+        {
+          "Lead Variant": "chr5:35849839_C/A",
+          "RSID": "rs62355272",
+          "Gene": "IL7R",
+          "Genome-wide significant variants (independent signals)": "104 (1)",
+          "-log10(p)": "14.228",
+          "β": "0.029",
+          "TOPMed AF (EUR)": "0.264",
+          "TOPMed AF (AFR)": "0.303"
+        },
+        {
+          "Lead Variant": "chr6:15979548_G/A",
+          "RSID": "rs180874491",
+          "Gene": "MYLIP",
+          "Genome-wide significant variants (independent signals)": "1(1)",
+          "-log10(p)": "7.575",
+          "β": "0.110",
+          "TOPMed AF (EUR)": "NT",
+          "TOPMed AF (AFR)": "0.026"
+        },
+        {
+          "Lead Variant": "chr6:31289845_T/C",
+          "RSID": "rs3900938",
+          "Gene": "HLA-B",
+          "Genome-wide significant variants (independent signals)": "183 (2)",
+          "-log10(p)": "13.024",
+          "β": "0.028",
+          "TOPMed AF (EUR)": "0.245",
+          "TOPMed AF (AFR)": "0.288"
+        },
+        {
+          "Lead Variant": "chr7:28684757_G/T",
+          "RSID": "rs56388170",
+          "Gene": "CREB5",
+          "Genome-wide significant variants (independent signals)": "4 (1)",
+          "-log10(p)": "17.709",
+          "β": "-0.031",
+          "TOPMed AF (EUR)": "0.303",
+          "TOPMed AF (AFR)": "0.559"
+        },
+        {
+          "Lead Variant": "chr7:92779056_C/T",
+          "RSID": "rs445",
+          "Gene": "CDK6",
+          "Genome-wide significant variants (independent signals)": "1 (1)",
+          "-log10(p)": "12.060",
+          "β": "0.033",
+          "TOPMed AF (EUR)": "0.126",
+          "TOPMed AF (AFR)": "0.193"
+        },
+        {
+          "Lead Variant": "chr7:155880167_G/A",
+          "RSID": "rs898697",
+          "Gene": "SHH",
+          "Genome-wide significant variants (independent signals)": "1 (1)",
+          "-log10(p)": "22.723",
+          "β": "0.676",
+          "TOPMed AF (EUR)": "NT",
+          "TOPMed AF (AFR)": "0.997"
+        },
+        {
+          "Lead Variant": "chr8:78643239_C/G",
+          "RSID": "rs1466526",
+          "Gene": "IL7",
+          "Genome-wide significant variants (independent signals)": "144 (1)",
+          "-log10(p)": "14.470",
+          "β": "-0.029",
+          "TOPMed AF (EUR)": "0.731",
+          "TOPMed AF (AFR)": "0.621"
+        },
+        {
+          "Lead Variant": "chr11:5227002_T/A",
+          "RSID": "rs334",
+          "Gene": "HBB",
+          "Genome-wide significant variants (independent signals)": "115 (1)",
+          "-log10(p)": "42.212",
+          "β": "-0.200",
+          "TOPMed AF (EUR)": "0.001",
+          "TOPMed AF (AFR)": "0.047"
+        },
+        {
+          "Lead Variant": "chr12:6391630_AG/A",
+          "RSID": "rs5796234",
+          "Gene": "LTBR",
+          "Genome-wide significant variants (independent signals)": "1 (1)",
+          "-log10(p)": "8.335",
+          "β": "0.020",
+          "TOPMed AF (EUR)": "0.595",
+          "TOPMed AF (AFR)": "0.286"
+        },
+        {
+          "Lead Variant": "chr12:9770255_G/A",
+          "RSID": "rs724667",
+          "Gene": "CD69",
+          "Genome-wide significant variants (independent signals)": "255 (2)",
+          "-log10(p)": "25.712",
+          "β": "-0.039",
+          "TOPMed AF (EUR)": "0.281",
+          "TOPMed AF (AFR)": "0.298"
+        },
+        {
+          "Lead Variant": "chr12:111569952_C/T",
+          "RSID": "rs653178",
+          "Gene": "SH2B3",
+          "Genome-wide significant variants (independent signals)": "33 (1)",
+          "-log10(p)": "16.915",
+          "β": "-0.033",
+          "TOPMed AF (EUR)": "0.534",
+          "TOPMed AF (AFR)": "0.919"
+        },
+        {
+          "Lead Variant": "chr13:28039856_A/G",
+          "RSID": "rs7316962",
+          "Gene": "FLT3",
+          "Genome-wide significant variants (independent signals)": "12 (1)",
+          "-log10(p)": "8.533",
+          "β": "-0.020",
+          "TOPMed AF (EUR)": "0.524",
+          "TOPMed AF (AFR)": "0.317"
+        },
+        {
+          "Lead Variant": "chr14:22390948_C/T",
+          "RSID": "rs3811246",
+          "Gene": "TRA",
+          "Genome-wide significant variants (independent signals)": "47 (2)",
+          "-log10(p)": "14.177",
+          "β": "0.029",
+          "TOPMed AF (EUR)": "0.297",
+          "TOPMed AF (AFR)": "0.216"
+        },
+        {
+          "Lead Variant": "chr16:85985481_T/A",
+          "RSID": "rs13330176",
+          "Gene": "IRF8",
+          "Genome-wide significant variants (independent signals)": "9(2)",
+          "-log10(p)": "12.059",
+          "β": "-0.028",
+          "TOPMed AF (EUR)": "0.249",
+          "TOPMed AF (AFR)": "0.211"
+        },
+        {
+          "Lead Variant": "chr17:40021029_T/C",
+          "RSID": "rs11871747",
+          "Gene": "CSF3",
+          "Genome-wide significant variants (independent signals)": "232 (1)",
+          "-log10(p)": "28.529",
+          "β": "-0.038",
+          "TOPMed AF (EUR)": "0.383",
+          "TOPMed AF (AFR)": "0.355"
+        },
+        {
+          "Lead Variant": "chr19:9984942_A/ATTTTTTTTTTTTT",
+          "RSID": "-",
+          "Gene": "COL5A3",
+          "Genome-wide significant variants (independent signals)": "1(1)",
+          "-log10(p)": "7.846",
+          "β": "0.250",
+          "TOPMed AF (EUR)": "NT",
+          "TOPMed AF (AFR)": "NT"
+        },
+        {
+          "Lead Variant": "chr19:16344811_C/T",
+          "RSID": "rs55857771",
+          "Gene": "KLF2",
+          "Genome-wide significant variants (independent signals)": "193 (2)",
+          "-log10(p)": "20.810",
+          "β": "-0.033",
+          "TOPMed AF (EUR)": "0.677",
+          "TOPMed AF (AFR)": "0.404"
+        },
+        {
+          "Lead Variant": "chr19:18294126_A/G",
+          "RSID": "rs4808779",
+          "Gene": "JUND",
+          "Genome-wide significant variants (independent signals)": "12 (1)",
+          "-log10(p)": "8.217",
+          "β": "-0.020",
+          "TOPMed AF (EUR)": "0.631",
+          "TOPMed AF (AFR)": "0.632"
+        }
+      ],
+      "notes": [
+        "NT indicates not tested, as stated in the table."
+      ],
+      "source_location": "Table 1"
+    }
+  ],
+  "genomic_features": {
+    "TRA": {
+      "genome_build": "GRCh38",
+      "base_pair_coordinates": null
+    },
+    "ACKR1_locus": {
+      "lead_variant": "rs2814778"
+    }
+  },
+  "code": {
+    "repository": "https://github.com/bicklab/tcf_paper",
+    "data": "Zenodo: 10.5281/zenodo.12582912"
+  }
+}

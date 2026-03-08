@@ -1,0 +1,141 @@
+{
+  "metadata": {
+    "title": "Using DNA sequencing data to quantify T cell fraction and therapy response",
+    "journal": "Nature",
+    "year": 2021,
+    "doi": "10.1038/s41586-021-03894-5",
+    "license": "© The Author(s), under exclusive licence to Springer Nature Limited 2021 (as printed)",
+    "source_file": "Tcell_ExTRECT.pdf"
+  },
+  "provenance": {
+    "reference_ids": [
+      "turn6search18"
+    ],
+    "notes": [
+      "Only explicitly reported statistics/regions included.",
+      "Explicit coordinate used only for TCRB hg19 region in CDR3 method; no other bp coords inferred."
+    ]
+  },
+  "markdown": "# Using DNA sequencing data to quantify T cell fraction and therapy response\n\n**Source**: *Nature* 597 (23 September 2021) 555–560  \n**DOI**: https://doi.org/10.1038/s41586-021-03894-5\n\n## 1) High-level structured abstract (machine-oriented)\n```yaml\nmethod: T-cell ExTRECT\ninput: whole-exome sequencing (WES) DNA\nsignal: T-cell receptor excision circle (TREC) loss during V(D)J recombination at TCRA/TRA locus\noutput: TCRA T-cell fraction (proportion of T cells in sample)\nproperties:\n  - correlates with orthogonal TIL estimates\n  - agnostic to sample type (fresh frozen vs FFPE not significant)\n  - prognostic in lung adenocarcinoma (LUAD) within TRACERx100\n  - predicts immunotherapy response in CPI1000+ meta-analysis\nkey_findings:\n  - blood TCRA T-cell fraction higher in females\n  - associated with tumour infiltrate and microbial read abundance in blood\n  - subclonal loss of 12q24.31–32 (incl. SPPL3) associated with reduced TCRA T-cell fraction\nlimits:\n  - loses fidelity below 30× coverage\n```\n\n## 2) Experimental datasets (as stated)\n- TRACERx100 NSCLC cohort (tumour + matched blood WES; RNA-seq available for subset).\n- TCGA LUAD/LUSC cohorts (aligned BAMs; mentions hg38 downloads).\n- CPI1000+ immunotherapy cohort (pan-cancer meta-analysis of WES; many samples with RNA-seq).\n- Multi-sample pan-cancer cohort (731 samples, 178 tumours, 12 cancer types).\n\n## 3) Figures (machine-readable)\n- Fig. 1: Overview and validation; includes association to histopathology TILs and RNA-seq immune scores.\n- Fig. 2: Determinants of blood/tumour TCRA fraction; includes microbial reads and SCNA heterogeneity links; 12q24.31–32 loss.\n- Fig. 3: Prognostic value in TRACERx100 LUAD (not LUSC) using immune-cold sample counts.\n- Fig. 4: Predicts CPI response (CPI1000+; univariate meta-analyses) and adds value beyond clonal TMB.\n\n## 4) Tables (machine-readable)\n- Extended Data Table 1: source publications for datasets (content not fully extracted here).\n\n## 5) Genomic features explicitly referenced\n- TRA/TCRA locus on chromosome 14q (cytoband shown in figures).\n- Methods explicitly provide coordinates for TCRB region used in CDR3 scoring: hg19 chr7:142000817-142510993.\n- Subclonal SCNA region: 12q24.31–32.\n- No additional bp coordinates are inferred beyond what is explicitly stated.\n```\n",
+  "figures": [
+    {
+      "figure": 1,
+      "type": "method_overview_and_validation",
+      "caption_type": "overview+validation",
+      "key_results": [
+        "TCRA T-cell fraction derived from modified read-depth ratio within TCRA/TRA locus",
+        "Associations with histopathology-derived TIL scores and RNA-seq immune measures"
+      ],
+      "reported": {
+        "associations_to_TILs": {
+          "Danaher_CD8_rho": 0.49,
+          "TCRA_TCF_rho": 0.41
+        }
+      },
+      "coordinates": {
+        "genome_build": null,
+        "cytoband": "14q",
+        "base_pair_coordinates": null
+      }
+    },
+    {
+      "figure": 2,
+      "type": "determinants",
+      "caption_type": "determinants",
+      "reported": {
+        "blood_sex_effect": {
+          "P": 0.0057,
+          "ES": 0.28
+        },
+        "blood_tumour_rho": 0.42,
+        "subclonal_loss_12q24.31_32_P": "5.9e-6"
+      },
+      "coordinates": {
+        "genome_build": null,
+        "cytoband": null,
+        "base_pair_coordinates": null
+      }
+    },
+    {
+      "figure": 3,
+      "type": "prognosis",
+      "caption_type": "Kaplan-Meier",
+      "reported": {
+        "LUAD_ge2_cold_samples_HR": 3.1,
+        "LUAD_ge2_cold_samples_P": 0.0064,
+        "LUAD_ge3_cold_samples_HR": 7.3,
+        "LUAD_ge3_cold_samples_P": 0.00024
+      },
+      "coordinates": {
+        "genome_build": null,
+        "cytoband": null,
+        "base_pair_coordinates": null
+      }
+    },
+    {
+      "figure": 4,
+      "type": "immunotherapy_response",
+      "caption_type": "CPI response",
+      "reported": {
+        "CPI1000plus_Wilcoxon_P": "2.3e-7",
+        "immune_cold_OR": 2.14,
+        "immune_cold_P": "1.33e-6",
+        "meta_OR_TCRA": 1.39,
+        "meta_P_TCRA": 0.00858
+      },
+      "coordinates": {
+        "genome_build": null,
+        "cytoband": null,
+        "base_pair_coordinates": null
+      }
+    },
+    {
+      "figure": "ExtendedDataTable1",
+      "type": "table_image",
+      "notes": [
+        "Original source publications table present; full rows not extracted"
+      ],
+      "coordinates": {
+        "genome_build": null,
+        "cytoband": null,
+        "base_pair_coordinates": null
+      }
+    }
+  ],
+  "tables": [
+    {
+      "table": "Extended Data Table 1",
+      "title": "Original source publications",
+      "notes": [
+        "Table image present; row content not fully extracted in provided text"
+      ],
+      "source_location": "Extended Data Table 1"
+    }
+  ],
+  "genomic_features": {
+    "TRA/TCRA": {
+      "cytoband": "14q",
+      "build": null
+    },
+    "TCRB_CDR3_region": {
+      "base_pair_coordinates": [
+        {
+          "chrom": "chr7",
+          "start": 142000817,
+          "end": 142510993,
+          "build": "hg19",
+          "note": "TCRB region used for CDR3 V(D)J score"
+        }
+      ]
+    },
+    "SCNA_region": {
+      "cytoband": "12q24.31–32"
+    }
+  },
+  "code": {
+    "repositories": [
+      "https://github.com/McGranahanLab/TcellExTRECT",
+      "https://github.com/McGranahanLab/T-cell-ExTRECT-figure-code-2021"
+    ]
+  }
+}

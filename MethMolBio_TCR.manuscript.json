@@ -1,0 +1,143 @@
+{
+  "metadata": {
+    "title": "Generic Multiplex Digital PCR for Accurate Quantification of T Cells in Copy Number Stable and Unstable DNA Samples",
+    "book": "Immunogenetics: Methods and Protocols",
+    "year": 2022,
+    "doi": "10.1007/978-1-0716-2115-8_12",
+    "license": "CC BY 4.0",
+    "source_file": "MethMolBio_TCR.pdf"
+  },
+  "provenance": {
+    "reference_ids": [
+      "turn4search14",
+      "turn5search15"
+    ],
+    "notes": [
+      "Cytobands/gene-feature descriptions used; no bp coordinates inferred.",
+      "Models and examples reflect chapter text (classic vs adjusted)."
+    ]
+  },
+  "markdown": "# Generic Multiplex Digital PCR for Accurate Quantification of T Cells in Copy Number Stable and Unstable DNA Samples\n\n**Source**: *Methods in Molecular Biology*, Vol. 2453 (Immunogenetics: Methods and Protocols), Chapter 12 (2022)  \n**DOI**: https://doi.org/10.1007/978-1-0716-2115-8_12  \n**License**: CC BY 4.0\n\n## 1) High-level structured abstract (machine-oriented)\n```yaml\nassay_goal: quantify T-cell fraction from bulk DNA in copy-number stable and unstable samples\ncore_markers:\n  t_cell_marker: [ΔB (TRB 7q34) or ΔD (TRD 14q11.2)]\n  regional_corrector: TRBC2 (for ΔB; 7q34)\n  reference: TTC5 (14q11.2)\nmodels:\n  classic: TCF = 1 - [ΔB]/[TTC5]\n  adjusted: TCF = [TRBC2]/[TTC5] - [ΔB]/[TTC5]\ntriplex_logic:\n  channels: {FAM: TRBC2, HEX_low: ΔB, HEX_high: TTC5}\n  clusters_expected: 8\ninputs:\n  dna: ~20 ng typical\n  enzyme: HaeIII\nwarnings:\n  - lymphoproliferative or cross-lineage TR rearrangements can bias marker loss\n```\n\n## 2) Tables (machine-readable)\n- Table 1: PCR assays (ΔB primers/probe; TRBC2 and TTC5 assays with context sequences)\n- Table 2: Classic-model formulas for TCF + 95% CI\n- Table 3: Adjusted-model formulas for TCF + 95% CI\n\n## 3) Figures (machine-readable)\n- Fig. 1: Marker presence/absence schematic\n- Fig. 2: Correlation vs flow cytometry (Pearson R=0.9607)\n- Fig. 3: Workflow showing classic vs adjusted model under CNA (example: 25% vs 50%)\n- Fig. 4: Multiplex cluster optimization (8 clusters)\n- Fig. 5–6: QuantaSoft template and Roodcom WebAnalysis analysis example\n\n## 4) Genomic notes\n- Cytobands reported: TRB 7q34; TRD 14q11.2; TTC5 14q11.2. No bp coordinates provided in the chapter text.\n",
+  "figures": [
+    {
+      "figure": 1,
+      "type": "schematic",
+      "caption_type": "schematic",
+      "key_results": [
+        "ΔB/ΔD absent in T cells; REF present in all cells"
+      ],
+      "coordinates": {
+        "genome_build": null,
+        "cytoband": null,
+        "base_pair_coordinates": null
+      }
+    },
+    {
+      "figure": 2,
+      "type": "correlation_plot",
+      "reported": {
+        "Pearson_R": 0.9607,
+        "p_value": "<0.0001"
+      },
+      "coordinates": {
+        "genome_build": null,
+        "cytoband": null,
+        "base_pair_coordinates": null
+      }
+    },
+    {
+      "figure": 3,
+      "type": "workflow_example",
+      "reported": {
+        "scenario": "50% T + 50% malignant with TRB gain",
+        "classic_TCF": "25%",
+        "adjusted_TCF": "50%"
+      },
+      "coordinates": {
+        "genome_build": null,
+        "cytoband": null,
+        "base_pair_coordinates": null
+      }
+    },
+    {
+      "figure": 4,
+      "type": "multiplex_cluster_optimization",
+      "reported": {
+        "clusters_expected": 8
+      },
+      "coordinates": {
+        "genome_build": null,
+        "cytoband": null,
+        "base_pair_coordinates": null
+      }
+    },
+    {
+      "figure": 5,
+      "type": "software_template",
+      "coordinates": {
+        "genome_build": null,
+        "cytoband": null,
+        "base_pair_coordinates": null
+      }
+    },
+    {
+      "figure": 6,
+      "type": "multiplex_analysis_example",
+      "reported": {
+        "classic_TCF": "-14.6% (biologically impossible)",
+        "adjusted_TCF": "13.1%"
+      },
+      "coordinates": {
+        "genome_build": null,
+        "cytoband": null,
+        "base_pair_coordinates": null
+      }
+    }
+  ],
+  "tables": [
+    {
+      "table": 1,
+      "title": "Overview of PCR assays",
+      "notes": [
+        "ΔB: primers/probe; TRBC2 and TTC5 assays provided as premixed with context sequences"
+      ],
+      "source_location": "Table 1"
+    },
+    {
+      "table": 2,
+      "title": "Classic model formulas for TCF and 95% CI",
+      "notes": [
+        "Poisson/binomial derivation based on positive droplets"
+      ],
+      "source_location": "Table 2"
+    },
+    {
+      "table": 3,
+      "title": "Adjusted model formulas for TCF and 95% CI",
+      "notes": [
+        "Includes regional corrector term"
+      ],
+      "source_location": "Table 3"
+    }
+  ],
+  "genomic_features": {
+    "TRB": {
+      "cytoband": "7q34"
+    },
+    "TRD": {
+      "cytoband": "14q11.2"
+    },
+    "TRBC2": {
+      "cytoband": "7q34"
+    },
+    "TTC5": {
+      "cytoband": "14q11.2"
+    }
+  },
+  "code": {
+    "tools_mentioned": [
+      "QuantaSoft",
+      "Roodcom WebAnalysis"
+    ]
+  }
+}
