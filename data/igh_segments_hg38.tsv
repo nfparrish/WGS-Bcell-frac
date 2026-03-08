@@ -1,0 +1,15 @@
+# IGH locus segment definitions for BcellExTRECT (GRCh38/hg38)
+# Based on BCR ddPCR paper (Mol Immunol 2022) and UCSC/IMGT annotations
+# The IGH locus is on chr14 minus strand; coordinates are genomic (plus strand)
+#
+# segName: identifier for the segment
+# chrom: chromosome
+# start: 0-based start coordinate
+# end: end coordinate (exclusive, BED-style)
+# description: what the segment represents
+#
+segName	chrom	start	end	description
+all	chr14	105550000	106100000	Whole IGH extraction region (550 kb)
+focal	chr14	105862000	105920000	D gene cluster (deleted in all mature B cells during VDJ recombination)
+control_downstream	chr14	105750000	105835000	Constant region flank (IGHA2/IGHG area; not deleted by VDJ)
+control_upstream	chr14	105925000	106050000	V gene proximal flank (upstream normalization)
